@@ -1,0 +1,609 @@
+//====================================================================
+//			CApplication クラス
+//--------------------------------------------------------------------
+//	処理内容 : アプリケーション
+//	ﾌｧｲﾙ名	 : Application.h
+//	作成者	 : Copyright(C) 2002-2003 Takechiyo
+//====================================================================
+
+
+#pragma	once
+#ifndef	__APPLICATION_H__
+#define	__APPLICATION_H__
+
+
+//====================================================================
+//			CApplication クラスの定義
+//====================================================================
+class CApplication{
+	bool		m_bCleanupCOM;		// true : COMの解放を行う。
+#ifndef		STATIC_LIBRARY
+	HMODULE		m_hModule;			// モジュールのハンドル
+#endif
+
+public:
+#ifndef		STATIC_LIBRARY
+	SkeletonAlpha2DConstructor	m_pSkeletonAlpha2DConstructor;
+	SkeletonAlpha2DConstructor2	m_pSkeletonAlpha2DConstructor2;
+	SkeletonAlpha2DDestructor	m_pSkeletonAlpha2DDestructor;
+	SkeletonAlpha2DInit			m_pSkeletonAlpha2DInit;
+	SkeletonAlpha2DDraw			m_pSkeletonAlpha2DDraw;
+
+	SkeletonAlpha3DConstructor	m_pSkeletonAlpha3DConstructor;
+	SkeletonAlpha3DConstructor2	m_pSkeletonAlpha3DConstructor2;
+	SkeletonAlpha3DDestructor	m_pSkeletonAlpha3DDestructor;
+	SkeletonAlpha3DInit			m_pSkeletonAlpha3DInit;
+	SkeletonAlpha3DDraw			m_pSkeletonAlpha3DDraw;
+
+	SkeletonCameraConstructor	m_pSkeletonCameraConstructor;
+	SkeletonCameraConstructor2	m_pSkeletonCameraConstructor2;
+	SkeletonCameraInit			m_pSkeletonCameraInit;
+	SkeletonCameraView			m_pSkeletonCameraView;
+	SkeletonCameraProjection	m_pSkeletonCameraProjection;
+	SkeletonCameraSetViewport	m_pSkeletonCameraSetViewport;
+	SkeletonCameraSetViewport2	m_pSkeletonCameraSetViewport2;
+
+	SkeletonErrorConstructor		m_pSkeletonErrorConstructor;
+	SkeletonErrorDestructor			m_pSkeletonErrorDestructor;
+	SkeletonErrorMessageBox			m_pSkeletonErrorMessageBox;
+	SkeletonErrorSetFileLine		m_pSkeletonErrorSetFileLine;
+	SkeletonErrorSetMsgVaList		m_pSkeletonErrorSetMsgVaList;
+	SkeletonErrorSetErrMsgVaList	m_pSkeletonErrorSetErrMsgVaList;
+	SkeletonErrorSetErrMsg2			m_pSkeletonErrorSetErrMsg2;
+	SkeletonErrorSetErrMsgApiVaList	m_pSkeletonErrorSetMsgApiVaList;
+	SkeletonErrorSetErrMsgApiVaList	m_pSkeletonErrorSetErrMsgApiVaList;
+	SkeletonErrorSetErrMsgDXVaList	m_pSkeletonErrorSetMsgDXVaList;
+	SkeletonErrorSetErrMsgDXVaList	m_pSkeletonErrorSetErrMsgDXVaList;
+	SkeletonErrorIsString			m_pSkeletonErrorIsString;
+
+	SkeletonFormatConstructor		m_pSkeletonFormatConstructor;
+	SkeletonFormatDestructor		m_pSkeletonFormatDestructor;
+	SkeletonFormatInit				m_pSkeletonFormatInit;
+	SkeletonFormatInitRender		m_pSkeletonFormatInitRender;
+	SkeletonFormatRelease			m_pSkeletonFormatRelease;
+	SkeletonFormatDrawCaption		m_pSkeletonFormatDrawCaption;
+	SkeletonFormatSleep				m_pSkeletonFormatSleep;
+	SkeletonFormatEventClose		m_pSkeletonFormatEventClose;
+	SkeletonFormatEventIsActive		m_pSkeletonFormatEventIsActive;
+	SkeletonFormatEventResolution	m_pSkeletonFormatEventResolution;
+	SkeletonFormatSetDesktopRect	m_pSkeletonFormatSetDesktopRect;
+	SkeletonFormatChangeBackBufferFormat		m_pSkeletonFormatChangeBackBufferFormat;
+	SkeletonFormatChangeModeOrResolution		m_pSkeletonFormatChangeModeOrResolution;
+	SkeletonFormatPostMessage_ChangeMode		m_pSkeletonFormatPostMessage_ChangeMode;
+	SkeletonFormatPostMessage_ChangeResolution	m_pSkeletonFormatPostMessage_ChangeResolution;
+	SkeletonFormatPostMessage_ChangeResolution2	m_pSkeletonFormatPostMessage_ChangeResolution2;
+	SkeletonFormatGetChangeResolution			m_pSkeletonFormatGetChangeResolution;
+	SkeletonFormatGetFlags				m_pSkeletonFormatGetFlags;
+	SkeletonFormatIsWindowed			m_pSkeletonFormatIsWindowed;
+	SkeletonFormatGet_pWindowed			m_pSkeletonFormatGet_pWindowed;
+	SkeletonFormatIsActive				m_pSkeletonFormatIsActive;
+	SkeletonFormatGetHINSTANCE			m_pSkeletonFormatGetHINSTANCE;
+	SkeletonFormatGetHWND				m_pSkeletonFormatGetHWND;
+	SkeletonFormatSetFPS				m_pSkeletonFormatSetFPS;
+	SkeletonFormatGetFlameTime			m_pSkeletonFormatGetFlameTime;
+	SkeletonFormatGetLPDIRECT3D9		m_pSkeletonFormatGetLPDIRECT3D9;
+	SkeletonFormatGetLPDIRECT3DDEVICE9	m_pSkeletonFormatGetLPDIRECT3DDEVICE9;
+	SkeletonFormatGet_pPresentParams	m_pSkeletonFormatGet_pPresentParams;
+	SkeletonFormatIsActiveSound			m_pSkeletonFormatIsActiveSound;
+	SkeletonFormatSetActiveSound		m_pSkeletonFormatSetActiveSound;
+	SkeletonFormatGet_pInformation		m_pSkeletonFormatGet_pInformation;
+	SkeletonFormatGet_pConfig			m_pSkeletonFormatGet_pConfig;
+	SkeletonFormatIsReadConfigFile		m_pSkeletonFormatIsReadConfigFile;
+	SkeletonFormatCaptureScreen			m_pSkeletonFormatCaptureScreen;
+	SkeletonFormatCaptureScreen2		m_pSkeletonFormatCaptureScreen2;
+	SkeletonFormatGetHACCEL				m_pSkeletonFormatGetHACCEL;
+	SkeletonFormatTrackPopupMenu		m_pSkeletonFormatTrackPopupMenu;
+
+	SkeletonFormatConfigConstructor		m_pSkeletonFormatConfigConstructor;
+	SkeletonFormatConfigDestructor		m_pSkeletonFormatConfigDestructor;
+	SkeletonFormatConfigSetKeyAndJoy	m_pSkeletonFormatConfigSetKeyAndJoy;
+	SkeletonFormatConfigIsWindowed		m_pSkeletonFormatConfigIsWindowed;
+	SkeletonFormatConfigGetWidth		m_pSkeletonFormatConfigGetWidth;
+	SkeletonFormatConfigGetHeight		m_pSkeletonFormatConfigGetHeight;
+	SkeletonFormatConfigIsActiveSound	m_pSkeletonFormatConfigIsActiveSound;
+	SkeletonFormatConfigGetKeyboard		m_pSkeletonFormatConfigGetKeyboard;
+	SkeletonFormatConfigGetJoystick		m_pSkeletonFormatConfigGetJoystick;
+
+	SkeletonFilePackConstructor		m_pSkeletonFilePackConstructor;
+	SkeletonFilePackDestructor		m_pSkeletonFilePackDestructor;
+	SkeletonFilePackRead			m_pSkeletonFilePackRead;
+	SkeletonFilePackBegin			m_pSkeletonFilePackBegin;
+	SkeletonFilePackEnd				m_pSkeletonFilePackEnd;
+	SkeletonFilePackGet_pcData		m_pSkeletonFilePackGet_pcData;
+	SkeletonFilePackGetFileLength	m_pSkeletonFilePackGetFileLength;
+
+	SkeletonInputMouseGetXValueDirect	m_pSkeletonInputMouseGetXValueDirect;
+	SkeletonInputMouseGetYValueDirect	m_pSkeletonInputMouseGetYValueDirect;
+	SkeletonInputMouseGetZValueDirect	m_pSkeletonInputMouseGetZValueDirect;
+	SkeletonInputMouseIsLeftDirect		m_pSkeletonInputMouseIsLeftDirect;
+	SkeletonInputMouseIsRightDirect		m_pSkeletonInputMouseIsRightDirect;
+	SkeletonInputMouseIsMiddleDirect	m_pSkeletonInputMouseIsMiddleDirect;
+	SkeletonInputMouseGetXValueBuffering	m_pSkeletonInputMouseGetXValueBuffering;
+	SkeletonInputMouseGetYValueBuffering	m_pSkeletonInputMouseGetYValueBuffering;
+	SkeletonInputMouseGetZValueBuffering	m_pSkeletonInputMouseGetZValueBuffering;
+	SkeletonInputMouseIsLeftPush	m_pSkeletonInputMouseIsLeftPush;
+	SkeletonInputMouseIsRightPush	m_pSkeletonInputMouseIsRightPush;
+	SkeletonInputMouseIsMiddlePush	m_pSkeletonInputMouseIsMiddlePush;
+	SkeletonInputMouseIsLeftPull	m_pSkeletonInputMouseIsLeftPull;
+	SkeletonInputMouseIsRightPull	m_pSkeletonInputMouseIsRightPull;
+	SkeletonInputMouseIsMiddlePull	m_pSkeletonInputMouseIsMiddlePull;
+	SkeletonInputMouseGetCursorPos	m_pSkeletonInputMouseGetCursorPos;
+	SkeletonInputMouseGetCursorPos2	m_pSkeletonInputMouseGetCursorPos2;
+	SkeletonInputMouseSetCursorPos	m_pSkeletonInputMouseSetCursorPos;
+	SkeletonInputMouseSetCursorPos2	m_pSkeletonInputMouseSetCursorPos2;
+
+	SkeletonInputConstructor		m_pSkeletonInputConstructor;
+	SkeletonInputDestructor			m_pSkeletonInputDestructor;
+	SkeletonInputInit				m_pSkeletonInputInit;
+	SkeletonInputSetConfig			m_pSkeletonInputSetConfig;
+	SkeletonInputSetConfig2			m_pSkeletonInputSetConfig2;
+	SkeletonInputDetect				m_pSkeletonInputDetect;
+	SkeletonInputEventActive		m_pSkeletonInputEventActive;
+	SkeletonInputGetJoystickCount	m_pSkeletonInputGetJoystickCount;
+	SkeletonInputGetPlayerCount		m_pSkeletonInputGetPlayerCount;
+	SkeletonInputGetKeyIndex		m_pSkeletonInputGetKeyIndex;
+	SkeletonInputGetJoyIndex		m_pSkeletonInputGetJoyIndex;
+	SkeletonInputGetXPosDirect		m_pSkeletonInputGetXPosDirect;
+	SkeletonInputGetYPosDirect		m_pSkeletonInputGetYPosDirect;
+	SkeletonInputIsKeyDirect		m_pSkeletonInputIsKeyDirect;
+	SkeletonInputIsDownPush			m_pSkeletonInputIsDownPush;
+	SkeletonInputIsLeftPush			m_pSkeletonInputIsLeftPush;
+	SkeletonInputIsRightPush		m_pSkeletonInputIsRightPush;
+	SkeletonInputIsUpPush			m_pSkeletonInputIsUpPush;
+	SkeletonInputIsKeyPush			m_pSkeletonInputIsKeyPush;
+	SkeletonInputIsDownPull			m_pSkeletonInputIsDownPull;
+	SkeletonInputIsLeftPull			m_pSkeletonInputIsLeftPull;
+	SkeletonInputIsRightPull		m_pSkeletonInputIsRightPull;
+	SkeletonInputIsUpPull			m_pSkeletonInputIsUpPull;
+	SkeletonInputIsKeyPull			m_pSkeletonInputIsKeyPull;
+
+	SkeletonMusicConstructor		m_pSkeletonMusicConstructor;
+	SkeletonMusicDestructor			m_pSkeletonMusicDestructor;
+	SkeletonMusicInit				m_pSkeletonMusicInit;
+	SkeletonMusicRelease			m_pSkeletonMusicRelease;
+	SkeletonMusicReadMCI			m_pSkeletonMusicReadMCI;
+	SkeletonMusicReadWav			m_pSkeletonMusicReadWav;
+	SkeletonMusicSetMasterVolume	m_pSkeletonMusicSetMasterVolume;
+	SkeletonMusicGetMasterVolume	m_pSkeletonMusicGetMasterVolume;
+	SkeletonMusicEventActive		m_pSkeletonMusicEventActive;
+	SkeletonMusicPlayMCI			m_pSkeletonMusicPlayMCI;
+	SkeletonMusicEventPlayMCI		m_pSkeletonMusicEventPlayMCI;
+	SkeletonMusicStopMCI			m_pSkeletonMusicStopMCI;
+	SkeletonMusicPlayWav			m_pSkeletonMusicPlayWav;
+	SkeletonMusicStopWav			m_pSkeletonMusicStopWav;
+	SkeletonMusicIsPlayingWav		m_pSkeletonMusicIsPlayingWav;
+
+	SkeletonOggVorbisConstructor	m_pSkeletonOggVorbisConstructor;
+	SkeletonOggVorbisDestructor		m_pSkeletonOggVorbisDestructor;
+	SkeletonOggVorbisInit			m_pSkeletonOggVorbisInit;
+	SkeletonOggVorbisRelease		m_pSkeletonOggVorbisRelease;
+	SkeletonOggVorbisRelease2		m_pSkeletonOggVorbisRelease2;
+	SkeletonOggVorbisLoad			m_pSkeletonOggVorbisLoad;
+	SkeletonOggVorbisMove			m_pSkeletonOggVorbisMove;
+	SkeletonOggVorbisPlay			m_pSkeletonOggVorbisPlay;
+	SkeletonOggVorbisPause			m_pSkeletonOggVorbisPause;
+	SkeletonOggVorbisChange			m_pSkeletonOggVorbisChange;
+	SkeletonOggVorbisEventActive	m_pSkeletonOggVorbisEventActive;
+
+	SkeletonCharConstructor				m_pSkeletonCharConstructor;
+	SkeletonCharDestructor				m_pSkeletonCharDestructor;
+	SkeletonCharBegin					m_pSkeletonCharBegin;
+	SkeletonCharEnd						m_pSkeletonCharEnd;
+	SkeletonCharEventChar				m_pSkeletonCharEventChar;
+	SkeletonCharEventImeEndComposition	m_pSkeletonCharEventImeEndComposition;
+	SkeletonCharEventImeNotify			m_pSkeletonCharEventImeNotify;
+	SkeletonCharGetString				m_pSkeletonCharGetString;
+
+	SkeletonText2DConstructor		m_pSkeletonText2DConstructor;
+	SkeletonText2DDestructor		m_pSkeletonText2DDestructor;
+	SkeletonText2DInitFont			m_pSkeletonText2DInitFont;
+	SkeletonText2DDraw				m_pSkeletonText2DDraw;
+	SkeletonText2DDrawVaList		m_pSkeletonText2DDrawVaList;
+	SkeletonText2DBegin				m_pSkeletonText2DBegin;
+	SkeletonText2DEnd				m_pSkeletonText2DEnd;
+	SkeletonText2DLPD3DXFONT		m_pSkeletonText2DLPD3DXFONT;
+
+	SkeletonText3DConstructor		m_pSkeletonText3DConstructor;
+	SkeletonText3DDestructor		m_pSkeletonText3DDestructor;
+	SkeletonText3DInitFont			m_pSkeletonText3DInitFont;
+	SkeletonText3DDraw				m_pSkeletonText3DDraw;
+
+	SkeletonTextureConstructor		m_pSkeletonTextureConstructor;
+	SkeletonTextureDestructor		m_pSkeletonTextureDestructor;
+	SkeletonTextureRead				m_pSkeletonTextureRead;
+	SkeletonTextureReadNonCode		m_pSkeletonTextureReadNonCode;
+	SkeletonTextureCreateOffscreen	m_pSkeletonTextureCreateOffscreen;
+	SkeletonTextureCreateOffscreen2	m_pSkeletonTextureCreateOffscreen2;
+	SkeletonTextureCreateMipMap		m_pSkeletonTextureCreateMipMap;
+	SkeletonTextureReadMipMap		m_pSkeletonTextureReadMipMap;
+	SkeletonTextureBeginRenderTexture		m_pSkeletonTextureBeginRenderTexture;
+	SkeletonTextureBeginRenderTextureDepth	m_pSkeletonTextureBeginRenderTextureDepth;
+	SkeletonTextureEndRenderTexture			m_pSkeletonTextureEndRenderTexture;
+	SkeletonTextureLPDIRECT3DTEXTURE9		m_pSkeletonTextureLPDIRECT3DTEXTURE9;
+	SkeletonTextureLPLPDIRECT3DTEXTURE9		m_pSkeletonTextureLPLPDIRECT3DTEXTURE9;
+
+	SkeletonVertexConstructor			m_pSkeletonVertexConstructor;
+	SkeletonVertexConstructor2			m_pSkeletonVertexConstructor2;
+	SkeletonVertexDestructor			m_pSkeletonVertexDestructor;
+	SkeletonVertexInit					m_pSkeletonVertexInit;
+	SkeletonVertexSet					m_pSkeletonVertexSet;
+	SkeletonVertexCreateVertexBuffer	m_pSkeletonVertexCreateVertexBuffer;
+	SkeletonVertexCreateIndexBuffer		m_pSkeletonVertexCreateIndexBuffer;
+	SkeletonVertexDrawPrimitive			m_pSkeletonVertexDrawPrimitive;
+	SkeletonVertexLPD3DVERTEX			m_pSkeletonVertexLPD3DVERTEX;
+
+	SkeletonVertex2Constructor			m_pSkeletonVertex2Constructor;
+	SkeletonVertex2Constructor2			m_pSkeletonVertex2Constructor2;
+	SkeletonVertex2Destructor			m_pSkeletonVertex2Destructor;
+	SkeletonVertex2Init					m_pSkeletonVertex2Init;
+	SkeletonVertex2Set					m_pSkeletonVertex2Set;
+	SkeletonVertex2CreateVertexBuffer	m_pSkeletonVertex2CreateVertexBuffer;
+	SkeletonVertex2CreateIndexBuffer	m_pSkeletonVertex2CreateIndexBuffer;
+	SkeletonVertex2DrawPrimitive		m_pSkeletonVertex2DrawPrimitive;
+	SkeletonVertex2LPD3DVERTEX2			m_pSkeletonVertex2LPD3DVERTEX2;
+
+	SkeletonLVertexConstructor			m_pSkeletonLVertexConstructor;
+	SkeletonLVertexConstructor2			m_pSkeletonLVertexConstructor2;
+	SkeletonLVertexDestructor			m_pSkeletonLVertexDestructor;
+	SkeletonLVertexInit					m_pSkeletonLVertexInit;
+	SkeletonLVertexSet					m_pSkeletonLVertexSet;
+	SkeletonLVertexCreateVertexBuffer	m_pSkeletonLVertexCreateVertexBuffer;
+	SkeletonLVertexCreateIndexBuffer	m_pSkeletonLVertexCreateIndexBuffer;
+	SkeletonLVertexDrawPrimitive		m_pSkeletonLVertexDrawPrimitive;
+	SkeletonLVertexLPD3DLVERTEX			m_pSkeletonLVertexLPD3DLVERTEX;
+
+	SkeletonLVertex2Constructor			m_pSkeletonLVertex2Constructor;
+	SkeletonLVertex2Constructor2		m_pSkeletonLVertex2Constructor2;
+	SkeletonLVertex2Destructor			m_pSkeletonLVertex2Destructor;
+	SkeletonLVertex2Init				m_pSkeletonLVertex2Init;
+	SkeletonLVertex2Set					m_pSkeletonLVertex2Set;
+	SkeletonLVertex2CreateVertexBuffer	m_pSkeletonLVertex2CreateVertexBuffer;
+	SkeletonLVertex2CreateIndexBuffer	m_pSkeletonLVertex2CreateIndexBuffer;
+	SkeletonLVertex2DrawPrimitive		m_pSkeletonLVertex2DrawPrimitive;
+	SkeletonLVertex2LPD3DLVERTEX2		m_pSkeletonLVertex2LPD3DLVERTEX2;
+
+	SkeletonTLVertexConstructor			m_pSkeletonTLVertexConstructor;
+	SkeletonTLVertexConstructor2		m_pSkeletonTLVertexConstructor2;
+	SkeletonTLVertexDestructor			m_pSkeletonTLVertexDestructor;
+	SkeletonTLVertexInit				m_pSkeletonTLVertexInit;
+	SkeletonTLVertexSet					m_pSkeletonTLVertexSet;
+	SkeletonTLVertexCreateVertexBuffer	m_pSkeletonTLVertexCreateVertexBuffer;
+	SkeletonTLVertexCreateIndexBuffer	m_pSkeletonTLVertexCreateIndexBuffer;
+	SkeletonTLVertexDrawPrimitive		m_pSkeletonTLVertexDrawPrimitive;
+	SkeletonTLVertexLPD3DTLVERTEX		m_pSkeletonTLVertexLPD3DTLVERTEX;
+
+	SkeletonPVertexConstructor			m_pSkeletonPVertexConstructor;
+	SkeletonPVertexConstructor2			m_pSkeletonPVertexConstructor2;
+	SkeletonPVertexDestructor			m_pSkeletonPVertexDestructor;
+	SkeletonPVertexInit					m_pSkeletonPVertexInit;
+	SkeletonPVertexSet					m_pSkeletonPVertexSet;
+	SkeletonPVertexCreateVertexBuffer	m_pSkeletonPVertexCreateVertexBuffer;
+	SkeletonPVertexCreateIndexBuffer	m_pSkeletonPVertexCreateIndexBuffer;
+	SkeletonPVertexDrawPrimitive		m_pSkeletonPVertexDrawPrimitive;
+	SkeletonPVertexLPD3DPVERTEX			m_pSkeletonPVertexLPD3DPVERTEX;
+
+	SkeletonXFileConstructor		m_pSkeletonXFileConstructor;
+	SkeletonXFileDestructor			m_pSkeletonXFileDestructor;
+	SkeletonXFileLoad				m_pSkeletonXFileLoad;
+	SkeletonXFileDraw				m_pSkeletonXFileDraw;
+	SkeletonXFileDraw2				m_pSkeletonXFileDraw2;
+	SkeletonXFileDraw3				m_pSkeletonXFileDraw3;
+	SkeletonXFileDrawAlpha			m_pSkeletonXFileDrawAlpha;
+	SkeletonXFileDrawShadow			m_pSkeletonXFileDrawShadow;
+	SkeletonXFileGetMeshRadius		m_pSkeletonXFileGetMeshRadius;
+	SkeletonXFileSetScaling			m_pSkeletonXFileSetScaling;
+	SkeletonXFileSetScaling2		m_pSkeletonXFileSetScaling2;
+#endif		// STATIC_LIBRARY
+
+#ifndef		_MSC_VER
+	SkeletonD3DXColorAdd	m_pSkeletonD3DXColorAdd;
+	SkeletonD3DXColorAdjustContrast	m_pSkeletonD3DXColorAdjustContrast;
+	SkeletonD3DXColorAdjustSaturation	m_pSkeletonD3DXColorAdjustSaturation;
+	SkeletonD3DXColorLerp	m_pSkeletonD3DXColorLerp;
+	SkeletonD3DXColorModulate	m_pSkeletonD3DXColorModulate;
+	SkeletonD3DXColorNegative	m_pSkeletonD3DXColorNegative;
+	SkeletonD3DXColorScale	m_pSkeletonD3DXColorScale;
+	SkeletonD3DXColorSubtract	m_pSkeletonD3DXColorSubtract;
+	SkeletonD3DXCreateMatrixStack	m_pSkeletonD3DXCreateMatrixStack;
+	SkeletonD3DXFloat16To32Array	m_pSkeletonD3DXFloat16To32Array;
+	SkeletonD3DXFloat32To16Array	m_pSkeletonD3DXFloat32To16Array;
+	SkeletonD3DXFresnelTerm	m_pSkeletonD3DXFresnelTerm;
+	SkeletonD3DXMatrixAffineTransformation	m_pSkeletonD3DXMatrixAffineTransformation;
+	SkeletonD3DXMatrixAffineTransformation2D	m_pSkeletonD3DXMatrixAffineTransformation2D;
+	SkeletonD3DXMatrixDeterminant	m_pSkeletonD3DXMatrixDeterminant;
+	SkeletonD3DXMatrixIdentity	m_pSkeletonD3DXMatrixIdentity;
+	SkeletonD3DXMatrixInverse	m_pSkeletonD3DXMatrixInverse;
+	SkeletonD3DXMatrixIsIdentity	m_pSkeletonD3DXMatrixIsIdentity;
+	SkeletonD3DXMatrixLookAtLH	m_pSkeletonD3DXMatrixLookAtLH;
+	SkeletonD3DXMatrixLookAtRH	m_pSkeletonD3DXMatrixLookAtRH;
+	SkeletonD3DXMatrixMultiply	m_pSkeletonD3DXMatrixMultiply;
+	SkeletonD3DXMatrixMultiplyTranspose	m_pSkeletonD3DXMatrixMultiplyTranspose;
+	SkeletonD3DXMatrixOrthoLH	m_pSkeletonD3DXMatrixOrthoLH;
+	SkeletonD3DXMatrixOrthoOffCenterLH	m_pSkeletonD3DXMatrixOrthoOffCenterLH;
+	SkeletonD3DXMatrixOrthoOffCenterRH	m_pSkeletonD3DXMatrixOrthoOffCenterRH;
+	SkeletonD3DXMatrixOrthoRH	m_pSkeletonD3DXMatrixOrthoRH;
+	SkeletonD3DXMatrixPerspectiveFovLH	m_pSkeletonD3DXMatrixPerspectiveFovLH;
+	SkeletonD3DXMatrixPerspectiveFovRH	m_pSkeletonD3DXMatrixPerspectiveFovRH;
+	SkeletonD3DXMatrixPerspectiveLH	m_pSkeletonD3DXMatrixPerspectiveLH;
+	SkeletonD3DXMatrixPerspectiveOffCenterLH	m_pSkeletonD3DXMatrixPerspectiveOffCenterLH;
+	SkeletonD3DXMatrixPerspectiveOffCenterRH	m_pSkeletonD3DXMatrixPerspectiveOffCenterRH;
+	SkeletonD3DXMatrixPerspectiveRH	m_pSkeletonD3DXMatrixPerspectiveRH;
+	SkeletonD3DXMatrixReflect	m_pSkeletonD3DXMatrixReflect;
+	SkeletonD3DXMatrixRotationAxis	m_pSkeletonD3DXMatrixRotationAxis;
+	SkeletonD3DXMatrixRotationQuaternion	m_pSkeletonD3DXMatrixRotationQuaternion;
+	SkeletonD3DXMatrixRotationX	m_pSkeletonD3DXMatrixRotationX;
+	SkeletonD3DXMatrixRotationY	m_pSkeletonD3DXMatrixRotationY;
+	SkeletonD3DXMatrixRotationYawPitchRoll	m_pSkeletonD3DXMatrixRotationYawPitchRoll;
+	SkeletonD3DXMatrixRotationZ	m_pSkeletonD3DXMatrixRotationZ;
+	SkeletonD3DXMatrixScaling	m_pSkeletonD3DXMatrixScaling;
+	SkeletonD3DXMatrixShadow	m_pSkeletonD3DXMatrixShadow;
+	SkeletonD3DXMatrixTransformation	m_pSkeletonD3DXMatrixTransformation;
+	SkeletonD3DXMatrixTransformation2D	m_pSkeletonD3DXMatrixTransformation2D;
+	SkeletonD3DXMatrixTranslation	m_pSkeletonD3DXMatrixTranslation;
+	SkeletonD3DXMatrixTranspose	m_pSkeletonD3DXMatrixTranspose;
+	SkeletonD3DXPlaneDot	m_pSkeletonD3DXPlaneDot;
+	SkeletonD3DXPlaneDotCoord	m_pSkeletonD3DXPlaneDotCoord;
+	SkeletonD3DXPlaneDotNormal	m_pSkeletonD3DXPlaneDotNormal;
+	SkeletonD3DXPlaneFromPointNormal	m_pSkeletonD3DXPlaneFromPointNormal;
+	SkeletonD3DXPlaneFromPoints	m_pSkeletonD3DXPlaneFromPoints;
+	SkeletonD3DXPlaneIntersectLine	m_pSkeletonD3DXPlaneIntersectLine;
+	SkeletonD3DXPlaneNormalize	m_pSkeletonD3DXPlaneNormalize;
+	SkeletonD3DXPlaneScale	m_pSkeletonD3DXPlaneScale;
+	SkeletonD3DXPlaneTransform	m_pSkeletonD3DXPlaneTransform;
+	SkeletonD3DXPlaneTransformArray	m_pSkeletonD3DXPlaneTransformArray;
+	SkeletonD3DXQuaternionBaryCentric	m_pSkeletonD3DXQuaternionBaryCentric;
+	SkeletonD3DXQuaternionConjugate	m_pSkeletonD3DXQuaternionConjugate;
+	SkeletonD3DXQuaternionDot	m_pSkeletonD3DXQuaternionDot;
+	SkeletonD3DXQuaternionExp	m_pSkeletonD3DXQuaternionExp;
+	SkeletonD3DXQuaternionIdentity	m_pSkeletonD3DXQuaternionIdentity;
+	SkeletonD3DXQuaternionInverse	m_pSkeletonD3DXQuaternionInverse;
+	SkeletonD3DXQuaternionIsIdentity	m_pSkeletonD3DXQuaternionIsIdentity;
+	SkeletonD3DXQuaternionLength	m_pSkeletonD3DXQuaternionLength;
+	SkeletonD3DXQuaternionLengthSq	m_pSkeletonD3DXQuaternionLengthSq;
+	SkeletonD3DXQuaternionLn	m_pSkeletonD3DXQuaternionLn;
+	SkeletonD3DXQuaternionMultiply	m_pSkeletonD3DXQuaternionMultiply;
+	SkeletonD3DXQuaternionNormalize	m_pSkeletonD3DXQuaternionNormalize;
+	SkeletonD3DXQuaternionRotationAxis	m_pSkeletonD3DXQuaternionRotationAxis;
+	SkeletonD3DXQuaternionRotationMatrix	m_pSkeletonD3DXQuaternionRotationMatrix;
+	SkeletonD3DXQuaternionRotationYawPitchRoll	m_pSkeletonD3DXQuaternionRotationYawPitchRoll;
+	SkeletonD3DXQuaternionSlerp	m_pSkeletonD3DXQuaternionSlerp;
+	SkeletonD3DXQuaternionSquad	m_pSkeletonD3DXQuaternionSquad;
+	SkeletonD3DXQuaternionSquadSetup	m_pSkeletonD3DXQuaternionSquadSetup;
+	SkeletonD3DXQuaternionToAxisAngle	m_pSkeletonD3DXQuaternionToAxisAngle;
+	SkeletonD3DXSHAdd	m_pSkeletonD3DXSHAdd;
+	SkeletonD3DXSHDot	m_pSkeletonD3DXSHDot;
+	SkeletonD3DXSHEvalConeLight	m_pSkeletonD3DXSHEvalConeLight;
+	SkeletonD3DXSHEvalDirection	m_pSkeletonD3DXSHEvalDirection;
+	SkeletonD3DXSHEvalDirectionalLight	m_pSkeletonD3DXSHEvalDirectionalLight;
+	SkeletonD3DXSHEvalHemisphereLight	m_pSkeletonD3DXSHEvalHemisphereLight;
+	SkeletonD3DXSHEvalSphericalLight	m_pSkeletonD3DXSHEvalSphericalLight;
+	SkeletonD3DXSHProjectCubeMap	m_pSkeletonD3DXSHProjectCubeMap;
+	SkeletonD3DXSHRotate	m_pSkeletonD3DXSHRotate;
+	SkeletonD3DXSHRotateZ	m_pSkeletonD3DXSHRotateZ;
+	SkeletonD3DXSHScale	m_pSkeletonD3DXSHScale;
+	SkeletonD3DXVec2Add	m_pSkeletonD3DXVec2Add;
+	SkeletonD3DXVec2BaryCentric	m_pSkeletonD3DXVec2BaryCentric;
+	SkeletonD3DXVec2CatmullRom	m_pSkeletonD3DXVec2CatmullRom;
+	SkeletonD3DXVec2CCW	m_pSkeletonD3DXVec2CCW;
+	SkeletonD3DXVec2Dot	m_pSkeletonD3DXVec2Dot;
+	SkeletonD3DXVec2Hermite	m_pSkeletonD3DXVec2Hermite;
+	SkeletonD3DXVec2Length	m_pSkeletonD3DXVec2Length;
+	SkeletonD3DXVec2LengthSq	m_pSkeletonD3DXVec2LengthSq;
+	SkeletonD3DXVec2Lerp	m_pSkeletonD3DXVec2Lerp;
+	SkeletonD3DXVec2Maximize	m_pSkeletonD3DXVec2Maximize;
+	SkeletonD3DXVec2Minimize	m_pSkeletonD3DXVec2Minimize;
+	SkeletonD3DXVec2Normalize	m_pSkeletonD3DXVec2Normalize;
+	SkeletonD3DXVec2Scale	m_pSkeletonD3DXVec2Scale;
+	SkeletonD3DXVec2Subtract	m_pSkeletonD3DXVec2Subtract;
+	SkeletonD3DXVec2Transform	m_pSkeletonD3DXVec2Transform;
+	SkeletonD3DXVec2TransformArray	m_pSkeletonD3DXVec2TransformArray;
+	SkeletonD3DXVec2TransformCoord	m_pSkeletonD3DXVec2TransformCoord;
+	SkeletonD3DXVec2TransformCoordArray	m_pSkeletonD3DXVec2TransformCoordArray;
+	SkeletonD3DXVec2TransformNormal	m_pSkeletonD3DXVec2TransformNormal;
+	SkeletonD3DXVec2TransformNormalArray	m_pSkeletonD3DXVec2TransformNormalArray;
+	SkeletonD3DXVec3Add	m_pSkeletonD3DXVec3Add;
+	SkeletonD3DXVec3BaryCentric	m_pSkeletonD3DXVec3BaryCentric;
+	SkeletonD3DXVec3CatmullRom	m_pSkeletonD3DXVec3CatmullRom;
+	SkeletonD3DXVec3Cross	m_pSkeletonD3DXVec3Cross;
+	SkeletonD3DXVec3Dot	m_pSkeletonD3DXVec3Dot;
+	SkeletonD3DXVec3Hermite	m_pSkeletonD3DXVec3Hermite;
+	SkeletonD3DXVec3Length	m_pSkeletonD3DXVec3Length;
+	SkeletonD3DXVec3LengthSq	m_pSkeletonD3DXVec3LengthSq;
+	SkeletonD3DXVec3Lerp	m_pSkeletonD3DXVec3Lerp;
+	SkeletonD3DXVec3Maximize	m_pSkeletonD3DXVec3Maximize;
+	SkeletonD3DXVec3Minimize	m_pSkeletonD3DXVec3Minimize;
+	SkeletonD3DXVec3Normalize	m_pSkeletonD3DXVec3Normalize;
+	SkeletonD3DXVec3Project	m_pSkeletonD3DXVec3Project;
+	SkeletonD3DXVec3ProjectArray	m_pSkeletonD3DXVec3ProjectArray;
+	SkeletonD3DXVec3Scale	m_pSkeletonD3DXVec3Scale;
+	SkeletonD3DXVec3Subtract	m_pSkeletonD3DXVec3Subtract;
+	SkeletonD3DXVec3Transform	m_pSkeletonD3DXVec3Transform;
+	SkeletonD3DXVec3TransformArray	m_pSkeletonD3DXVec3TransformArray;
+	SkeletonD3DXVec3TransformCoord	m_pSkeletonD3DXVec3TransformCoord;
+	SkeletonD3DXVec3TransformCoordArray	m_pSkeletonD3DXVec3TransformCoordArray;
+	SkeletonD3DXVec3TransformNormal	m_pSkeletonD3DXVec3TransformNormal;
+	SkeletonD3DXVec3TransformNormalArray	m_pSkeletonD3DXVec3TransformNormalArray;
+	SkeletonD3DXVec3Unproject	m_pSkeletonD3DXVec3Unproject;
+	SkeletonD3DXVec3UnprojectArray	m_pSkeletonD3DXVec3UnprojectArray;
+	SkeletonD3DXVec4Add	m_pSkeletonD3DXVec4Add;
+	SkeletonD3DXVec4BaryCentric	m_pSkeletonD3DXVec4BaryCentric;
+	SkeletonD3DXVec4CatmullRom	m_pSkeletonD3DXVec4CatmullRom;
+	SkeletonD3DXVec4Cross	m_pSkeletonD3DXVec4Cross;
+	SkeletonD3DXVec4Dot	m_pSkeletonD3DXVec4Dot;
+	SkeletonD3DXVec4Hermite	m_pSkeletonD3DXVec4Hermite;
+	SkeletonD3DXVec4Length	m_pSkeletonD3DXVec4Length;
+	SkeletonD3DXVec4LengthSq	m_pSkeletonD3DXVec4LengthSq;
+	SkeletonD3DXVec4Lerp	m_pSkeletonD3DXVec4Lerp;
+	SkeletonD3DXVec4Maximize	m_pSkeletonD3DXVec4Maximize;
+	SkeletonD3DXVec4Minimize	m_pSkeletonD3DXVec4Minimize;
+	SkeletonD3DXVec4Normalize	m_pSkeletonD3DXVec4Normalize;
+	SkeletonD3DXVec4Scale	m_pSkeletonD3DXVec4Scale;
+	SkeletonD3DXVec4Subtract	m_pSkeletonD3DXVec4Subtract;
+	SkeletonD3DXVec4Transform	m_pSkeletonD3DXVec4Transform;
+	SkeletonD3DXVec4TransformArray	m_pSkeletonD3DXVec4TransformArray;
+#endif		// _MSC_VER
+
+public:
+	CApplication();
+	~CApplication();
+};
+
+
+//====================================================================
+//			マクロ定義
+//====================================================================
+#ifndef		_MSC_VER
+
+#define	D3DXColorAdd	g_Application.m_pSkeletonD3DXColorAdd
+#define	D3DXColorAdjustContrast	g_Application.m_pSkeletonD3DXColorAdjustContrast
+#define	D3DXColorAdjustSaturation	g_Application.m_pSkeletonD3DXColorAdjustSaturation
+#define	D3DXColorLerp	g_Application.m_pSkeletonD3DXColorLerp
+#define	D3DXColorModulate	g_Application.m_pSkeletonD3DXColorModulate
+#define	D3DXColorNegative	g_Application.m_pSkeletonD3DXColorNegative
+#define	D3DXColorScale	g_Application.m_pSkeletonD3DXColorScale
+#define	D3DXColorSubtract	g_Application.m_pSkeletonD3DXColorSubtract
+#define	D3DXCreateMatrixStack	g_Application.m_pSkeletonD3DXCreateMatrixStack
+#define	D3DXFloat16To32Array	g_Application.m_pSkeletonD3DXFloat16To32Array
+#define	D3DXFloat32To16Array	g_Application.m_pSkeletonD3DXFloat32To16Array
+#define	D3DXFresnelTerm	g_Application.m_pSkeletonD3DXFresnelTerm
+#define	D3DXMatrixAffineTransformation	g_Application.m_pSkeletonD3DXMatrixAffineTransformation
+#define	D3DXMatrixAffineTransformation2D	g_Application.m_pSkeletonD3DXMatrixAffineTransformation2D
+#define	D3DXMatrixDeterminant	g_Application.m_pSkeletonD3DXMatrixDeterminant
+#define	D3DXMatrixIdentity	g_Application.m_pSkeletonD3DXMatrixIdentity
+#define	D3DXMatrixInverse	g_Application.m_pSkeletonD3DXMatrixInverse
+#define	D3DXMatrixIsIdentity	g_Application.m_pSkeletonD3DXMatrixIsIdentity
+#define	D3DXMatrixLookAtLH	g_Application.m_pSkeletonD3DXMatrixLookAtLH
+#define	D3DXMatrixLookAtRH	g_Application.m_pSkeletonD3DXMatrixLookAtRH
+#define	D3DXMatrixMultiply	g_Application.m_pSkeletonD3DXMatrixMultiply
+#define	D3DXMatrixMultiplyTranspose	g_Application.m_pSkeletonD3DXMatrixMultiplyTranspose
+#define	D3DXMatrixOrthoLH	g_Application.m_pSkeletonD3DXMatrixOrthoLH
+#define	D3DXMatrixOrthoOffCenterLH	g_Application.m_pSkeletonD3DXMatrixOrthoOffCenterLH
+#define	D3DXMatrixOrthoOffCenterRH	g_Application.m_pSkeletonD3DXMatrixOrthoOffCenterRH
+#define	D3DXMatrixOrthoRH	g_Application.m_pSkeletonD3DXMatrixOrthoRH
+#define	D3DXMatrixPerspectiveFovLH	g_Application.m_pSkeletonD3DXMatrixPerspectiveFovLH
+#define	D3DXMatrixPerspectiveFovRH	g_Application.m_pSkeletonD3DXMatrixPerspectiveFovRH
+#define	D3DXMatrixPerspectiveLH	g_Application.m_pSkeletonD3DXMatrixPerspectiveLH
+#define	D3DXMatrixPerspectiveOffCenterLH	g_Application.m_pSkeletonD3DXMatrixPerspectiveOffCenterLH
+#define	D3DXMatrixPerspectiveOffCenterRH	g_Application.m_pSkeletonD3DXMatrixPerspectiveOffCenterRH
+#define	D3DXMatrixPerspectiveRH	g_Application.m_pSkeletonD3DXMatrixPerspectiveRH
+#define	D3DXMatrixReflect	g_Application.m_pSkeletonD3DXMatrixReflect
+#define	D3DXMatrixRotationAxis	g_Application.m_pSkeletonD3DXMatrixRotationAxis
+#define	D3DXMatrixRotationQuaternion	g_Application.m_pSkeletonD3DXMatrixRotationQuaternion
+#define	D3DXMatrixRotationX	g_Application.m_pSkeletonD3DXMatrixRotationX
+#define	D3DXMatrixRotationY	g_Application.m_pSkeletonD3DXMatrixRotationY
+#define	D3DXMatrixRotationYawPitchRoll	g_Application.m_pSkeletonD3DXMatrixRotationYawPitchRoll
+#define	D3DXMatrixRotationZ	g_Application.m_pSkeletonD3DXMatrixRotationZ
+#define	D3DXMatrixScaling	g_Application.m_pSkeletonD3DXMatrixScaling
+#define	D3DXMatrixShadow	g_Application.m_pSkeletonD3DXMatrixShadow
+#define	D3DXMatrixTransformation	g_Application.m_pSkeletonD3DXMatrixTransformation
+#define	D3DXMatrixTransformation2D	g_Application.m_pSkeletonD3DXMatrixTransformation2D
+#define	D3DXMatrixTranslation	g_Application.m_pSkeletonD3DXMatrixTranslation
+#define	D3DXMatrixTranspose	g_Application.m_pSkeletonD3DXMatrixTranspose
+#define	D3DXPlaneDot	g_Application.m_pSkeletonD3DXPlaneDot
+#define	D3DXPlaneDotCoord	g_Application.m_pSkeletonD3DXPlaneDotCoord
+#define	D3DXPlaneDotNormal	g_Application.m_pSkeletonD3DXPlaneDotNormal
+#define	D3DXPlaneFromPointNormal	g_Application.m_pSkeletonD3DXPlaneFromPointNormal
+#define	D3DXPlaneFromPoints	g_Application.m_pSkeletonD3DXPlaneFromPoints
+#define	D3DXPlaneIntersectLine	g_Application.m_pSkeletonD3DXPlaneIntersectLine
+#define	D3DXPlaneNormalize	g_Application.m_pSkeletonD3DXPlaneNormalize
+#define	D3DXPlaneScale	g_Application.m_pSkeletonD3DXPlaneScale
+#define	D3DXPlaneTransform	g_Application.m_pSkeletonD3DXPlaneTransform
+#define	D3DXPlaneTransformArray	g_Application.m_pSkeletonD3DXPlaneTransformArray
+#define	D3DXQuaternionBaryCentric	g_Application.m_pSkeletonD3DXQuaternionBaryCentric
+#define	D3DXQuaternionConjugate	g_Application.m_pSkeletonD3DXQuaternionConjugate
+#define	D3DXQuaternionDot	g_Application.m_pSkeletonD3DXQuaternionDot
+#define	D3DXQuaternionExp	g_Application.m_pSkeletonD3DXQuaternionExp
+#define	D3DXQuaternionIdentity	g_Application.m_pSkeletonD3DXQuaternionIdentity
+#define	D3DXQuaternionInverse	g_Application.m_pSkeletonD3DXQuaternionInverse
+#define	D3DXQuaternionIsIdentity	g_Application.m_pSkeletonD3DXQuaternionIsIdentity
+#define	D3DXQuaternionLength	g_Application.m_pSkeletonD3DXQuaternionLength
+#define	D3DXQuaternionLengthSq	g_Application.m_pSkeletonD3DXQuaternionLengthSq
+#define	D3DXQuaternionLn	g_Application.m_pSkeletonD3DXQuaternionLn
+#define	D3DXQuaternionMultiply	g_Application.m_pSkeletonD3DXQuaternionMultiply
+#define	D3DXQuaternionNormalize	g_Application.m_pSkeletonD3DXQuaternionNormalize
+#define	D3DXQuaternionRotationAxis	g_Application.m_pSkeletonD3DXQuaternionRotationAxis
+#define	D3DXQuaternionRotationMatrix	g_Application.m_pSkeletonD3DXQuaternionRotationMatrix
+#define	D3DXQuaternionRotationYawPitchRoll	g_Application.m_pSkeletonD3DXQuaternionRotationYawPitchRoll
+#define	D3DXQuaternionSlerp	g_Application.m_pSkeletonD3DXQuaternionSlerp
+#define	D3DXQuaternionSquad	g_Application.m_pSkeletonD3DXQuaternionSquad
+#define	D3DXQuaternionSquadSetup	g_Application.m_pSkeletonD3DXQuaternionSquadSetup
+#define	D3DXQuaternionToAxisAngle	g_Application.m_pSkeletonD3DXQuaternionToAxisAngle
+#define D3DXSHAdd	g_Application.m_pSkeletonD3DXSHAdd
+#define D3DXSHDot	g_Application.m_pSkeletonD3DXSHAdd
+#define D3DXSHEvalConeLight	g_Application.m_pSkeletonD3DXSHAdd
+#define D3DXSHEvalDirection	g_Application.m_pSkeletonD3DXSHAdd
+#define D3DXSHEvalDirectionalLight	g_Application.m_pSkeletonD3DXSHAdd
+#define D3DXSHEvalHemisphereLight	g_Application.m_pSkeletonD3DXSHAdd
+#define D3DXSHEvalSphericalLight	g_Application.m_pSkeletonD3DXSHAdd
+#define D3DXSHProjectCubeMap	g_Application.m_pSkeletonD3DXSHAdd
+#define D3DXSHRotate	g_Application.m_pSkeletonD3DXSHAdd
+#define D3DXSHRotateZ	g_Application.m_pSkeletonD3DXSHAdd
+#define D3DXSHScale	g_Application.m_pSkeletonD3DXSHAdd
+#define	D3DXVec2Add	g_Application.m_pSkeletonD3DXVec2Add
+#define	D3DXVec2BaryCentric	g_Application.m_pSkeletonD3DXVec2BaryCentric
+#define	D3DXVec2CatmullRom	g_Application.m_pSkeletonD3DXVec2CatmullRom
+#define	D3DXVec2CCW	g_Application.m_pSkeletonD3DXVec2CCW
+#define	D3DXVec2Dot	g_Application.m_pSkeletonD3DXVec2Dot
+#define	D3DXVec2Hermite	g_Application.m_pSkeletonD3DXVec2Hermite
+#define	D3DXVec2Length	g_Application.m_pSkeletonD3DXVec2Length
+#define	D3DXVec2LengthSq	g_Application.m_pSkeletonD3DXVec2LengthSq
+#define	D3DXVec2Lerp	g_Application.m_pSkeletonD3DXVec2Lerp
+#define	D3DXVec2Maximize	g_Application.m_pSkeletonD3DXVec2Maximize
+#define	D3DXVec2Minimize	g_Application.m_pSkeletonD3DXVec2Minimize
+#define	D3DXVec2Normalize	g_Application.m_pSkeletonD3DXVec2Normalize
+#define	D3DXVec2Scale	g_Application.m_pSkeletonD3DXVec2Scale
+#define	D3DXVec2Subtract	g_Application.m_pSkeletonD3DXVec2Subtract
+#define	D3DXVec2Transform	g_Application.m_pSkeletonD3DXVec2Transform
+#define	D3DXVec2TransformArray	g_Application.m_pSkeletonD3DXVec2TransformArray
+#define	D3DXVec2TransformCoord	g_Application.m_pSkeletonD3DXVec2TransformCoord
+#define	D3DXVec2TransformCoordArray	g_Application.m_pSkeletonD3DXVec2TransformCoordArray
+#define	D3DXVec2TransformNormal	g_Application.m_pSkeletonD3DXVec2TransformNormal
+#define	D3DXVec2TransformNormalArray	g_Application.m_pSkeletonD3DXVec2TransformNormalArray
+#define	D3DXVec3Add	g_Application.m_pSkeletonD3DXVec3Add
+#define	D3DXVec3BaryCentric	g_Application.m_pSkeletonD3DXVec3BaryCentric
+#define	D3DXVec3CatmullRom	g_Application.m_pSkeletonD3DXVec3CatmullRom
+#define	D3DXVec3Cross	g_Application.m_pSkeletonD3DXVec3Cross
+#define	D3DXVec3Dot	g_Application.m_pSkeletonD3DXVec3Dot
+#define	D3DXVec3Hermite	g_Application.m_pSkeletonD3DXVec3Hermite
+#define	D3DXVec3Length	g_Application.m_pSkeletonD3DXVec3Length
+#define	D3DXVec3LengthSq	g_Application.m_pSkeletonD3DXVec3LengthSq
+#define	D3DXVec3Lerp	g_Application.m_pSkeletonD3DXVec3Lerp
+#define	D3DXVec3Maximize	g_Application.m_pSkeletonD3DXVec3Maximize
+#define	D3DXVec3Minimize	g_Application.m_pSkeletonD3DXVec3Minimize
+#define	D3DXVec3Normalize	g_Application.m_pSkeletonD3DXVec3Normalize
+#define	D3DXVec3Project	g_Application.m_pSkeletonD3DXVec3Project
+#define	D3DXVec3ProjectArray	g_Application.m_pSkeletonD3DXVec3ProjectArray
+#define	D3DXVec3Scale	g_Application.m_pSkeletonD3DXVec3Scale
+#define	D3DXVec3Subtract	g_Application.m_pSkeletonD3DXVec3Subtract
+#define	D3DXVec3Transform	g_Application.m_pSkeletonD3DXVec3Transform
+#define	D3DXVec3TransformArray	g_Application.m_pSkeletonD3DXVec3TransformArray
+#define	D3DXVec3TransformCoord	g_Application.m_pSkeletonD3DXVec3TransformCoord
+#define	D3DXVec3TransformCoordArray	g_Application.m_pSkeletonD3DXVec3TransformCoordArray
+#define	D3DXVec3TransformNormal	g_Application.m_pSkeletonD3DXVec3TransformNormal
+#define	D3DXVec3TransformNormalArray	g_Application.m_pSkeletonD3DXVec3TransformNormalArray
+#define	D3DXVec3Unproject	g_Application.m_pSkeletonD3DXVec3Unproject
+#define	D3DXVec3UnprojectArray	g_Application.m_pSkeletonD3DXVec3UnprojectArray
+#define	D3DXVec4Add	g_Application.m_pSkeletonD3DXVec4Add
+#define	D3DXVec4BaryCentric	g_Application.m_pSkeletonD3DXVec4BaryCentric
+#define	D3DXVec4CatmullRom	g_Application.m_pSkeletonD3DXVec4CatmullRom
+#define	D3DXVec4Cross	g_Application.m_pSkeletonD3DXVec4Cross
+#define	D3DXVec4Dot	g_Application.m_pSkeletonD3DXVec4Dot
+#define	D3DXVec4Hermite	g_Application.m_pSkeletonD3DXVec4Hermite
+#define	D3DXVec4Length	g_Application.m_pSkeletonD3DXVec4Length
+#define	D3DXVec4LengthSq	g_Application.m_pSkeletonD3DXVec4LengthSq
+#define	D3DXVec4Lerp	g_Application.m_pSkeletonD3DXVec4Lerp
+#define	D3DXVec4Maximize	g_Application.m_pSkeletonD3DXVec4Maximize
+#define	D3DXVec4Minimize	g_Application.m_pSkeletonD3DXVec4Minimize
+#define	D3DXVec4Normalize	g_Application.m_pSkeletonD3DXVec4Normalize
+#define	D3DXVec4Scale	g_Application.m_pSkeletonD3DXVec4Scale
+#define	D3DXVec4Subtract	g_Application.m_pSkeletonD3DXVec4Subtract
+#define	D3DXVec4Transform	g_Application.m_pSkeletonD3DXVec4Transform
+#define	D3DXVec4TransformArray	g_Application.m_pSkeletonD3DXVec4TransformArray
+
+#endif	// _MSC_VER
+
+
+#endif	// __APPLICATION_H__
+
+
+//====================================================================
